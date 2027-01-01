@@ -100,7 +100,7 @@ async function ask(messages) {
   const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: { Authorization: "Bearer " + localStorage.orKey, "Content-Type": "application/json" },
-    body: JSON.stringify({ model: "openrouter/auto", messages })
+    body: JSON.stringify({ model: "openrouter/free", messages })
   });
   const data = await res.json();
   if (!res.ok || !data.choices) throw new Error(data.error?.message || res.status);
