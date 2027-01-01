@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Ofisi</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Agent Ofisi</h1><span>
+  <button id="theme" class="ghost">Tema değiştir</button>
+  <button id="key" class="ghost" hidden>API anahtarı</button>
+  <button id="logout" class="ghost" hidden>Çıkış yap</button></span></header>
+
+<form id="auth" class="card" hidden>
+  <h2>Ofisine hoş geldin</h2>
+  <input id="email" type="email" placeholder="E-posta" required>
+  <input id="pass" type="password" placeholder="Şifre (en az 6 karakter)" minlength="6" required>
+  <button value="login">Giriş yap</button>
+  <button value="signup" class="ghost">Üye ol</button>
+  <p id="authErr" role="alert"></p>
+</form>
+
+<main id="app" hidden>
+  <section><button id="add">+ Agent ekle</button><div id="floor"></div></section>
+  <aside>
+    <div id="log" aria-live="polite"></div>
+    <form id="chat"><textarea id="msg" rows="2" placeholder="Görevi yaz..." required></textarea><button>Gönder</button></form>
+  </aside>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="newAgent">
+  <h2>Yeni ekip arkadaşı</h2>
+  <input id="name" placeholder="Adı" maxlength="20" required>
+  <select id="role"></select>
+  <button value="ok">Oluştur</button>
+  <button value="no" class="ghost" formnovalidate>Vazgeç</button>
+</form></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
